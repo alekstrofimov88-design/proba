@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Проба — прототип площадки коротких онлайн-стажировок для школьников.">
+  <title>Проба — микростажировки для школьников</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>Проба<span class="brand-period">.</span></a>
+      <nav aria-label="Основное меню">
+        <a href="#projects">Задания</a>
+        <a href="#how">Как это работает</a>
+        <a href="#teams">Для команд</a>
+      </nav>
+      <button class="button button-outline" id="applications" type="button">Мои отклики <span class="count-pill" id="applications-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Микростажировки для 8–11 классов</p>
+        <h1 id="main-title">Попробуй&nbsp;себя<br>в&nbsp;<em>профессии.</em></h1>
+        <p class="hero-intro">Возьми небольшую задачу от команды, выполни её онлайн и добавь первую работу в портфолио.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Выбрать задание <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#how">Как это работает <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="hero-facts"><li>Онлайн</li><li>От 4 часов на задание</li><li>Для первого опыта</li></ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="students.webp" alt="Трое старшеклассников обсуждают учебный проект за ноутбуком" width="1440" height="960" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="section shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><h2 id="projects-title">Выбери первую задачу</h2><p>Посмотри, чем занимаются команды в разных профессиях.</p></div>
+        <label class="sr-only" for="search">Поиск заданий</label>
+        <input type="search" id="search" placeholder="Найти задание или команду">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Направление задания"></div>
+      <p class="catalog-status" id="catalog-status" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <h2 id="how-title">От задания до портфолио</h2>
+        <ol class="steps">
+          <li><h3>Выбери, что интересно</h3><p>Открой задание и посмотри, сколько времени оно займёт и что нужно сделать.</p></li>
+          <li><h3>Попробуй выполнить</h3><p>Оставь отклик, а затем выполни задачу в удобном темпе.</p></li>
+          <li><h3>Сохрани результат</h3><p>Добавь ссылку на готовую работу в раздел «Мои отклики».</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="shell team-callout" id="teams" aria-labelledby="team-title">
+      <div><h2 id="team-title">Есть задача для школьников?</h2><p>Опиши небольшую работу и добавь её в демонстрационный каталог.</p></div>
+      <button class="button button-primary" id="new-task" type="button">Разместить задание <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>Проба<span class="brand-period">.</span></a>
+    <p>Прототип. Команды и задания в стартовом каталоге демонстрационные.</p>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <button class="close" type="button" aria-label="Закрыть" data-action="close">×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
